@@ -1,0 +1,108 @@
+{
+  "period": "2026-11",
+  "company_name": "PT Nusantara Grid Solutions",
+  "base_currency": "IDR",
+  "valid_currencies": [
+    "IDR",
+    "USD",
+    "EUR"
+  ],
+  "price_tolerance_pct": "0.005",
+  "price_tolerance_idr": "150000",
+  "tax_tolerance_idr": "500",
+  "ppn_rate": "0.11",
+  "pph23_service_rate": "0.02",
+  "duplicate_window_days": 3,
+  "split_po_window_days": 7,
+  "split_po_threshold_idr": "100000000",
+  "bank_batch_window_days": 2,
+  "bank_batch_min_lines": 2,
+  "bank_batch_max_lines": 4,
+  "cutoff_window_days": 4,
+  "exception_routing": {
+    "DUPLICATE_INVOICE": {
+      "owner": "AP Operations Lead",
+      "severity": "CRITICAL",
+      "sla_days": 1,
+      "recommended_action": "Block invoice from payment run immediately and confirm cancellation with vendor."
+    },
+    "MISSING_PO": {
+      "owner": "Procurement & Sourcing Lead",
+      "severity": "CRITICAL",
+      "sla_days": 2,
+      "recommended_action": "Verify retroactive DoA approval or reject non-PO invoice back to vendor."
+    },
+    "MISSING_GR": {
+      "owner": "Warehouse & Receiving Lead",
+      "severity": "HIGH",
+      "sla_days": 2,
+      "recommended_action": "Confirm physical delivery or service completion and post MIGO/SES before close cutoff."
+    },
+    "QTY_VARIANCE": {
+      "owner": "Warehouse & Receiving Lead",
+      "severity": "HIGH",
+      "sla_days": 2,
+      "recommended_action": "Reconcile delivery note against GR quantity; request vendor credit/debit note if confirmed."
+    },
+    "PRICE_VARIANCE": {
+      "owner": "Procurement & Sourcing Lead",
+      "severity": "HIGH",
+      "sla_days": 3,
+      "recommended_action": "Validate unit price against signed framework contract or issue price-dispute debit memo."
+    },
+    "TAX_DISCREPANCY": {
+      "owner": "Tax & Compliance Specialist",
+      "severity": "HIGH",
+      "sla_days": 2,
+      "recommended_action": "Verify e-Faktur PPN (effective 11% per PMK 131/2024) and PPh 23 (2% domestic service); request revised tax invoice."
+    },
+    "SPLIT_PO_ALERT": {
+      "owner": "Internal Controls & Audit",
+      "severity": "CRITICAL",
+      "sla_days": 2,
+      "recommended_action": "Review clustered sub-threshold POs for potential DoA split evasion; escalate to Finance Director."
+    },
+    "GL_POSTING_ERROR": {
+      "owner": "GL Close Accountant",
+      "severity": "HIGH",
+      "sla_days": 1,
+      "recommended_action": "Post correcting cash/clearing journal entry for transposed digits before Trial Balance lock."
+    },
+    "UNRECORDED_BANK_FEE": {
+      "owner": "Treasury Operations Lead",
+      "severity": "LOW",
+      "sla_days": 3,
+      "recommended_action": "Book monthly bank administration and wire fee accrual journal entry."
+    },
+    "UNRECORDED_BANK_CREDIT": {
+      "owner": "Treasury Operations Lead",
+      "severity": "MEDIUM",
+      "sla_days": 2,
+      "recommended_action": "Identify remitter/giro interest statement and book cash receipt journal entry."
+    },
+    "UNIDENTIFIED_BANK_TX": {
+      "owner": "Treasury Operations Lead",
+      "severity": "CRITICAL",
+      "sla_days": 1,
+      "recommended_action": "Request bank MT940 detail slip immediately; resolve Proof of Cash break prior to close sign-off."
+    },
+    "UNMATCHED_GL_ENTRY": {
+      "owner": "GL Close Accountant",
+      "severity": "CRITICAL",
+      "sla_days": 1,
+      "recommended_action": "Investigate stale unmatched GL cash posting and reverse or reclassify before close lock."
+    },
+    "PROOF_OF_CASH_BREAK": {
+      "owner": "Finance Close Controller",
+      "severity": "CRITICAL",
+      "sla_days": 1,
+      "recommended_action": "HOLD period close sign-off until Adjusted Bank equals Adjusted GL with zero unexplained difference."
+    },
+    "DQ_QUARANTINE": {
+      "owner": "Finance Data Engineering",
+      "severity": "HIGH",
+      "sla_days": 1,
+      "recommended_action": "Correct malformed ERP extract record in source system and re-run reconciliation batch."
+    }
+  }
+}

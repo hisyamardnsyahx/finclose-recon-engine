@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "workflow_name": "FinClose_3Way_Recon_Workflow",
+  "knime_min_version": "5.2.0",
+  "company": "PT Nusantara Grid Solutions",
+  "description": "KNIME Analytics Platform companion workflow ingesting finclose-recon-engine CSV and JSON handoff outputs to enrich, score SLA escalation priority, aggregate owner workload, validate Proof-of-Cash status, and export a formatted KNIME Close Escalation Pack.",
+  "workflow_directory": "integrations/knime/FinClose_3Way_Recon_Workflow",
+  "handoff_contracts": {
+    "exceptions_csv": {
+      "filename": "knime_handoff_exceptions.csv",
+      "encoding": "UTF-8",
+      "delimiter": ",",
+      "columns": [
+        { "name": "period", "knime_type": "String" },
+        { "name": "ticket_id", "knime_type": "String" },
+        { "name": "source_module", "knime_type": "String" },
+        { "name": "reference_id", "knime_type": "String" },
+        { "name": "entity_id", "knime_type": "String" },
+        { "name": "vendor_or_account", "knime_type": "String" },
+        { "name": "exception_type", "knime_type": "String" },
+        { "name": "severity", "knime_type": "String" },
+        { "name": "owner", "knime_type": "String" },
+        { "name": "sla_days", "knime_type": "Number (integer)" },
+        { "name": "exposure_idr", "knime_type": "Number (long)" },
+        { "name": "root_cause", "knime_type": "String" },
+        { "name": "recommended_action", "knime_type": "String" }
+      ]
+    },
+    "summary_json": {
+      "filename": "knime_handoff_summary.json",
+      "encoding": "UTF-8",
+      "top_level_keys": [
+        "schema_version",
+        "period",
+        "company",
+        "run_id",
+        "ap_summary",
+        "bank_summary",
+        "proof_of_cash",
+        "data_quality",
+        "exceptions_by_owner",
+        "exceptions_by_severity"
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": 1,
+      "name": "CSV Reader (#1)",
+      "factory": "org.knime.base.node.io.filehandling.csv.reader.CSVTableReaderNodeFactory",
+      "purpose": "Ingest output/knime_handoff_exceptions.csv with explicit UTF-8 and 13-column schema."
+    },
+    {
+      "id": 2,
+      "name": "CSV Reader (#2)",
+      "factory": "org.knime.base.node.io.filehandling.csv.reader.CSVTableReaderNodeFactory",
+      "purpose": "Ingest data/period_2026_11/vendor_invoices.csv to attach Cost Center and WBS enrichment metadata."
+    },
+    {
+      "id": 3,
+      "name": "Joiner (#3)",
+      "factory": "org.knime.base.node.preproc.joiner3.Joiner3NodeFactory",
+      "purpose": "Left outer join exceptions (reference_id) with vendor invoices (invoice_id) for Cost Center / WBS visibility."
+    },
+    {
+      "id": 4,
+      "name": "Rule Engine (#4)",
+      "factory": "org.knime.base.node.rules.engine.RuleEngineNodeFactory",
+      "purpose": "Assign deterministic escalation_tier (P1_IMMEDIATE, P2_URGENT, P3_STANDARD, P4_MONITOR) from severity, exposure_idr, and sla_days."
+    },
+    {
+      "id": 5,
+      "name": "Math Formula (#5)",
+      "factory": "org.knime.ext.jep.multicolumn.MultiColumnJEPNodeFactory",
+      "purpose": "Compute exposure_millions_idr = $exposure_idr$ / 1000000.0 and sla_weighted_risk = ($exposure_idr$ / 1000000.0) / max($sla_days$, 1)."
+    },
+    {
+      "id": 6,
+      "name": "GroupBy (#6)",
+      "factory": "org.knime.base.node.preproc.groupby.GroupByNodeFactory",
+      "purpose": "Aggregate ticket_count, total_exposure_idr, and min_sla_days grouped by owner and severity."
+    },
+    {
+      "id": 7,
+      "name": "Python Script (#7)",
+      "factory": "org.knime.python3.scripting.nodes2.PythonScriptNodeFactory",
+      "purpose": "Load output/knime_handoff_summary.json, validate all 10 top-level schema keys and Proof-of-Cash TIED status, and produce KPI control table."
+    },
+    {
+      "id": 8,
+      "name": "Excel Writer (#8)",
+      "factory": "org.knime.ext.poi3.node.io.filehandling.excel.writer.ExcelTableWriterNodeFactory",
+      "purpose": "Export Owner_Escalation_Summary and KPI_Gate_Check sheets to output/KNIME_Close_Escalation_Pack.xlsx."
+    }
+  ],
+  "connections": [
+    { "from": 1, "from_port": 1, "to": 3, "to_port": 1 },
+    { "from": 2, "from_port": 1, "to": 3, "to_port": 2 },
+    { "from": 3, "from_port": 1, "to": 4, "to_port": 1 },
+    { "from": 4, "from_port": 1, "to": 5, "to_port": 1 },
+    { "from": 5, "from_port": 1, "to": 6, "to_port": 1 },
+    { "from": 6, "from_port": 1, "to": 7, "to_port": 1 },
+    { "from": 7, "from_port": 1, "to": 8, "to_port": 1 }
+  ]
+}

@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "finclose-recon-engine"
+version = "1.0.0"
+description = "Automated month-end financial close reconciliation engine for 3-way AP matching, Bank-to-GL cash clearing, Proof of Cash, SQLite ledgering, and formula-driven Excel close packs."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.12,<3.14"
+authors = [
+    { name = "Muhammad Hisyam Ardiansyah", email = "hisyamardnsyah.dev@gmail.com" },
+]
+dependencies = [
+    "openpyxl>=3.1.5",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[project.scripts]
+finclose = "finclose.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/finclose"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

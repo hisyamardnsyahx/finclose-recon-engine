@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.7.19"
+
+      - name: Set up Python 3.12
+        run: uv python install 3.12
+
+      - name: Sync dependencies
+        run: uv sync --frozen
+
+      - name: Run automated test suite
+        run: uv run pytest -v
+
+      - name: Run end-to-end month-end reconciliation pipeline
+        run: uv run finclose run --data-dir data/period_2026_11 --output-dir output --period 2026-11
+
+      - name: Verify live Excel formulas and close pack structure
+        run: uv run finclose verify-pack --xlsx output/MonthEnd_Recon_Pack_2026-11.xlsx
+
+      - name: Query SQLite close KPI summary view
+        run: uv run finclose query --db output/recon_ledger.db --view v_close_kpi_summary

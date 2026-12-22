@@ -1,0 +1,4 @@
+account_code,bank_name,account_number,currency,bank_opening_balance,gl_opening_balance
+101100-IDR,Bank Mandiri Corporate Operating,124-00-0988712-4,IDR,12450000000,12450000000
+101200-USD,HSBC Treasury USD Clearing,001-884120-101,USD,425000.00,425000.00
+101300-EUR,Deutsche Bank Euro Clearing,DE89-3704-0044-0532,EUR,310000.00,310000.00

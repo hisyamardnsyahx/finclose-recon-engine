@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<KNIMEMetaInfo nrOfElements="4" xmlns="http://www.knime.org/2.9/metainfo">
+    <element form="text" name="Author" read-only="false">Muhammad Hisyam Ardiansyah</element>
+    <element form="date" name="Creation Date" read-only="false">30/11/2026 18:00:00 +07:00</element>
+    <element form="multiline" name="Comments" read-only="false">PT Nusantara Grid Solutions - Month-End Close Reconciliation Escalation Workflow (KNIME 5.2+ companion for finclose-recon-engine). Ingests output/knime_handoff_exceptions.csv, enriches with data/period_2026_11/vendor_invoices.csv, classifies SLA escalation tiers, validates output/knime_handoff_summary.json and Proof-of-Cash TIED gate across all 7 ERP CSV sources, and writes output/KNIME_Close_Escalation_Pack.xlsx.</element>
+    <element form="text" name="Title" read-only="false">FinClose_3Way_Recon_Workflow</element>
+</KNIMEMetaInfo>

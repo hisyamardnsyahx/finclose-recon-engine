@@ -1,0 +1,495 @@
+{
+  "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+  "contentVersion": "1.0.0.0",
+  "metadata": {
+    "name": "FinClose_MonthEnd_Exception_Routing_Flow",
+    "company": "PT Nusantara Grid Solutions",
+    "description": "Receives finclose exception_webhooks.json over HTTP POST, alerts Controller immediately on Proof-of-Cash BREAK, and routes AP/Bank/DQ exceptions by severity across Microsoft Teams Adaptive Cards, Outlook Email, and SharePoint/Excel close tracker.",
+    "compatible_payload_schema_version": "1.0"
+  },
+  "parameters": {
+    "$connections": {
+      "defaultValue": {},
+      "type": "Object"
+    },
+    "controllerEmail": {
+      "defaultValue": "finance.controller@nusantaragrid.example",
+      "type": "String"
+    },
+    "teamsGroupId": {
+      "defaultValue": "00000000-0000-0000-0000-000000000001",
+      "type": "String"
+    },
+    "teamsChannelId": {
+      "defaultValue": "19:finclose-month-end-close@thread.tacv2",
+      "type": "String"
+    },
+    "sharePointSiteUrl": {
+      "defaultValue": "https://nusantaragrid.sharepoint.com/sites/FinanceClose",
+      "type": "String"
+    },
+    "sharePointListName": {
+      "defaultValue": "MonthEnd_Exception_Tracker",
+      "type": "String"
+    }
+  },
+  "triggers": {
+    "manual": {
+      "type": "Request",
+      "kind": "Http",
+      "inputs": {
+        "method": "POST",
+        "schema": {
+          "type": "object",
+          "required": [
+            "schema_version",
+            "event_type",
+            "company",
+            "period",
+            "run_id",
+            "generated_at",
+            "proof_of_cash_status",
+            "summary",
+            "exceptions"
+          ],
+          "properties": {
+            "schema_version": { "type": "string" },
+            "event_type": { "type": "string" },
+            "company": { "type": "string" },
+            "period": { "type": "string" },
+            "run_id": { "type": "string" },
+            "generated_at": { "type": "string" },
+            "proof_of_cash_status": { "type": "string" },
+            "summary": {
+              "type": "object",
+              "required": [
+                "total_exceptions",
+                "critical_count",
+                "high_count",
+                "medium_count",
+                "low_count",
+                "total_exposure_idr",
+                "ap_auto_match_rate_pct",
+                "dq_pass_rate_pct"
+              ],
+              "properties": {
+                "total_exceptions": { "type": "integer" },
+                "critical_count": { "type": "integer" },
+                "high_count": { "type": "integer" },
+                "medium_count": { "type": "integer" },
+                "low_count": { "type": "integer" },
+                "total_exposure_idr": { "type": "integer" },
+                "ap_auto_match_rate_pct": { "type": "number" },
+                "dq_pass_rate_pct": { "type": "number" }
+              }
+            },
+            "exceptions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "ticket_id",
+                  "source_module",
+                  "reference_id",
+                  "entity_id",
+                  "vendor_or_account",
+                  "exception_type",
+                  "severity",
+                  "owner",
+                  "sla_days",
+                  "exposure_idr",
+                  "root_cause",
+                  "recommended_action"
+                ],
+                "properties": {
+                  "ticket_id": { "type": "string" },
+                  "source_module": { "type": "string" },
+                  "reference_id": { "type": "string" },
+                  "entity_id": { "type": "string" },
+                  "vendor_or_account": { "type": "string" },
+                  "exception_type": { "type": "string" },
+                  "severity": { "type": "string" },
+                  "owner": { "type": "string" },
+                  "sla_days": { "type": "integer" },
+                  "exposure_idr": { "type": "integer" },
+                  "root_cause": { "type": "string" },
+                  "recommended_action": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "actions": {
+    "Parse_JSON": {
+      "runAfter": {},
+      "type": "ParseJson",
+      "inputs": {
+        "content": "@triggerBody()",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "schema_version": { "type": "string" },
+            "event_type": { "type": "string" },
+            "company": { "type": "string" },
+            "period": { "type": "string" },
+            "run_id": { "type": "string" },
+            "generated_at": { "type": "string" },
+            "proof_of_cash_status": { "type": "string" },
+            "summary": {
+              "type": "object",
+              "properties": {
+                "total_exceptions": { "type": "integer" },
+                "critical_count": { "type": "integer" },
+                "high_count": { "type": "integer" },
+                "medium_count": { "type": "integer" },
+                "low_count": { "type": "integer" },
+                "total_exposure_idr": { "type": "integer" },
+                "ap_auto_match_rate_pct": { "type": "number" },
+                "dq_pass_rate_pct": { "type": "number" }
+              }
+            },
+            "exceptions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "ticket_id": { "type": "string" },
+                  "source_module": { "type": "string" },
+                  "reference_id": { "type": "string" },
+                  "entity_id": { "type": "string" },
+                  "vendor_or_account": { "type": "string" },
+                  "exception_type": { "type": "string" },
+                  "severity": { "type": "string" },
+                  "owner": { "type": "string" },
+                  "sla_days": { "type": "integer" },
+                  "exposure_idr": { "type": "integer" },
+                  "root_cause": { "type": "string" },
+                  "recommended_action": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Check_Proof_of_Cash_Break": {
+      "runAfter": {
+        "Parse_JSON": ["Succeeded"]
+      },
+      "type": "If",
+      "expression": {
+        "and": [
+          {
+            "equals": [
+              "@body('Parse_JSON')?['proof_of_cash_status']",
+              "BREAK"
+            ]
+          }
+        ]
+      },
+      "actions": {
+        "Send_Controller_ProofOfCash_Break_Email": {
+          "runAfter": {},
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_office365",
+              "operationId": "SendEmailV2",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+            },
+            "parameters": {
+              "emailMessage/To": "@parameters('controllerEmail')",
+              "emailMessage/Subject": "[HOLD CLOSE] Proof of Cash BREAK - @{body('Parse_JSON')?['company']} (@{body('Parse_JSON')?['period']})",
+              "emailMessage/Importance": "High",
+              "emailMessage/Body": "<p>Month-end close run <b>@{body('Parse_JSON')?['run_id']}</b> reported <b>Proof of Cash = BREAK</b>. Hold Trial Balance lock until unexplained bank-to-GL difference returns to IDR 0.</p>"
+            }
+          }
+        }
+      },
+      "else": {
+        "actions": {}
+      }
+    },
+    "Apply_to_each": {
+      "runAfter": {
+        "Check_Proof_of_Cash_Break": ["Succeeded"]
+      },
+      "type": "Foreach",
+      "foreach": "@body('Parse_JSON')?['exceptions']",
+      "actions": {
+        "Switch_By_Severity": {
+          "runAfter": {},
+          "type": "Switch",
+          "expression": "@items('Apply_to_each')?['severity']",
+          "cases": {
+            "CRITICAL": {
+              "case": "CRITICAL",
+              "actions": {
+                "Post_Teams_Adaptive_Card_Critical": {
+                  "runAfter": {},
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_teams",
+                      "operationId": "PostCardToConversation",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams"
+                    },
+                    "parameters": {
+                      "poster": "Flow bot",
+                      "location": "Channel",
+                      "body/recipient/groupId": "@parameters('teamsGroupId')",
+                      "body/recipient/channelId": "@parameters('teamsChannelId')",
+                      "body/messageBody": {
+                        "type": "AdaptiveCard",
+                        "version": "1.4",
+                        "body": [
+                          {
+                            "type": "TextBlock",
+                            "text": "CRITICAL CLOSE EXCEPTION: @{items('Apply_to_each')?['ticket_id']}",
+                            "weight": "Bolder",
+                            "color": "Attention",
+                            "size": "Medium"
+                          },
+                          {
+                            "type": "FactSet",
+                            "facts": [
+                              { "title": "Period", "value": "@{body('Parse_JSON')?['period']}" },
+                              { "title": "Exception Type", "value": "@{items('Apply_to_each')?['exception_type']}" },
+                              { "title": "Owner", "value": "@{items('Apply_to_each')?['owner']}" },
+                              { "title": "SLA", "value": "@{items('Apply_to_each')?['sla_days']} day(s)" },
+                              { "title": "Exposure (IDR)", "value": "@{items('Apply_to_each')?['exposure_idr']}" },
+                              { "title": "Reference", "value": "@{items('Apply_to_each')?['reference_id']}" }
+                            ]
+                          },
+                          {
+                            "type": "TextBlock",
+                            "text": "Root Cause: @{items('Apply_to_each')?['root_cause']}",
+                            "wrap": true
+                          },
+                          {
+                            "type": "TextBlock",
+                            "text": "Action: @{items('Apply_to_each')?['recommended_action']}",
+                            "wrap": true
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                "Send_Outlook_Escalation_Critical": {
+                  "runAfter": {
+                    "Post_Teams_Adaptive_Card_Critical": ["Succeeded"]
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_office365",
+                      "operationId": "SendEmailV2",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                    },
+                    "parameters": {
+                      "emailMessage/To": "@parameters('controllerEmail')",
+                      "emailMessage/Subject": "[CRITICAL SLA @{items('Apply_to_each')?['sla_days']}d] @{items('Apply_to_each')?['exception_type']} - @{items('Apply_to_each')?['ticket_id']}",
+                      "emailMessage/Importance": "High",
+                      "emailMessage/Body": "<p><b>Owner:</b> @{items('Apply_to_each')?['owner']}<br/><b>Vendor/Account:</b> @{items('Apply_to_each')?['vendor_or_account']}<br/><b>Exposure:</b> IDR @{items('Apply_to_each')?['exposure_idr']}<br/><b>Root Cause:</b> @{items('Apply_to_each')?['root_cause']}<br/><b>Action:</b> @{items('Apply_to_each')?['recommended_action']}</p>"
+                    }
+                  }
+                },
+                "Log_Exception_To_SharePoint_Critical": {
+                  "runAfter": {
+                    "Send_Outlook_Escalation_Critical": ["Succeeded"]
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_sharepointonline",
+                      "operationId": "PostItem",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                    },
+                    "parameters": {
+                      "dataset": "@parameters('sharePointSiteUrl')",
+                      "table": "@parameters('sharePointListName')",
+                      "item/Title": "@items('Apply_to_each')?['ticket_id']",
+                      "item/Period": "@body('Parse_JSON')?['period']",
+                      "item/Severity": "CRITICAL",
+                      "item/ExceptionType": "@items('Apply_to_each')?['exception_type']",
+                      "item/Owner": "@items('Apply_to_each')?['owner']",
+                      "item/ExposureIDR": "@items('Apply_to_each')?['exposure_idr']",
+                      "item/SLA_Days": "@items('Apply_to_each')?['sla_days']",
+                      "item/Status": "ESCALATED"
+                    }
+                  }
+                }
+              }
+            },
+            "HIGH": {
+              "case": "HIGH",
+              "actions": {
+                "Post_Teams_Adaptive_Card_High": {
+                  "runAfter": {},
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_teams",
+                      "operationId": "PostCardToConversation",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams"
+                    },
+                    "parameters": {
+                      "poster": "Flow bot",
+                      "location": "Channel",
+                      "body/recipient/groupId": "@parameters('teamsGroupId')",
+                      "body/recipient/channelId": "@parameters('teamsChannelId')",
+                      "body/messageBody": {
+                        "type": "AdaptiveCard",
+                        "version": "1.4",
+                        "body": [
+                          {
+                            "type": "TextBlock",
+                            "text": "HIGH PRIORITY EXCEPTION: @{items('Apply_to_each')?['ticket_id']} (@{items('Apply_to_each')?['exception_type']})",
+                            "weight": "Bolder",
+                            "color": "Warning"
+                          },
+                          {
+                            "type": "TextBlock",
+                            "text": "Owner: @{items('Apply_to_each')?['owner']} | SLA: @{items('Apply_to_each')?['sla_days']}d | Exposure: IDR @{items('Apply_to_each')?['exposure_idr']}",
+                            "wrap": true
+                          },
+                          {
+                            "type": "TextBlock",
+                            "text": "@{items('Apply_to_each')?['recommended_action']}",
+                            "wrap": true
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                "Log_Exception_To_SharePoint_High": {
+                  "runAfter": {
+                    "Post_Teams_Adaptive_Card_High": ["Succeeded"]
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_sharepointonline",
+                      "operationId": "PostItem",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                    },
+                    "parameters": {
+                      "dataset": "@parameters('sharePointSiteUrl')",
+                      "table": "@parameters('sharePointListName')",
+                      "item/Title": "@items('Apply_to_each')?['ticket_id']",
+                      "item/Period": "@body('Parse_JSON')?['period']",
+                      "item/Severity": "HIGH",
+                      "item/ExceptionType": "@items('Apply_to_each')?['exception_type']",
+                      "item/Owner": "@items('Apply_to_each')?['owner']",
+                      "item/ExposureIDR": "@items('Apply_to_each')?['exposure_idr']",
+                      "item/SLA_Days": "@items('Apply_to_each')?['sla_days']",
+                      "item/Status": "OPEN"
+                    }
+                  }
+                }
+              }
+            },
+            "MEDIUM": {
+              "case": "MEDIUM",
+              "actions": {
+                "Send_Outlook_Notice_Medium": {
+                  "runAfter": {},
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_office365",
+                      "operationId": "SendEmailV2",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                    },
+                    "parameters": {
+                      "emailMessage/To": "@parameters('controllerEmail')",
+                      "emailMessage/Subject": "[MEDIUM] Close Action @{items('Apply_to_each')?['ticket_id']} - @{items('Apply_to_each')?['exception_type']}",
+                      "emailMessage/Importance": "Normal",
+                      "emailMessage/Body": "<p>Owner: @{items('Apply_to_each')?['owner']}<br/>Exposure: IDR @{items('Apply_to_each')?['exposure_idr']}<br/>Action: @{items('Apply_to_each')?['recommended_action']}</p>"
+                    }
+                  }
+                },
+                "Log_Exception_To_SharePoint_Medium": {
+                  "runAfter": {
+                    "Send_Outlook_Notice_Medium": ["Succeeded"]
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_sharepointonline",
+                      "operationId": "PostItem",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                    },
+                    "parameters": {
+                      "dataset": "@parameters('sharePointSiteUrl')",
+                      "table": "@parameters('sharePointListName')",
+                      "item/Title": "@items('Apply_to_each')?['ticket_id']",
+                      "item/Period": "@body('Parse_JSON')?['period']",
+                      "item/Severity": "MEDIUM",
+                      "item/ExceptionType": "@items('Apply_to_each')?['exception_type']",
+                      "item/Owner": "@items('Apply_to_each')?['owner']",
+                      "item/ExposureIDR": "@items('Apply_to_each')?['exposure_idr']",
+                      "item/SLA_Days": "@items('Apply_to_each')?['sla_days']",
+                      "item/Status": "OPEN"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "actions": {
+              "Log_Exception_To_SharePoint_Low": {
+                "runAfter": {},
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_sharepointonline",
+                    "operationId": "PostItem",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                  },
+                  "parameters": {
+                    "dataset": "@parameters('sharePointSiteUrl')",
+                    "table": "@parameters('sharePointListName')",
+                    "item/Title": "@items('Apply_to_each')?['ticket_id']",
+                    "item/Period": "@body('Parse_JSON')?['period']",
+                    "item/Severity": "@items('Apply_to_each')?['severity']",
+                    "item/ExceptionType": "@items('Apply_to_each')?['exception_type']",
+                    "item/Owner": "@items('Apply_to_each')?['owner']",
+                    "item/ExposureIDR": "@items('Apply_to_each')?['exposure_idr']",
+                    "item/SLA_Days": "@items('Apply_to_each')?['sla_days']",
+                    "item/Status": "LOGGED"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Respond_HTTP_200": {
+      "runAfter": {
+        "Apply_to_each": ["Succeeded"]
+      },
+      "type": "Response",
+      "kind": "Http",
+      "inputs": {
+        "statusCode": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "status": "ROUTED",
+          "period": "@body('Parse_JSON')?['period']",
+          "run_id": "@body('Parse_JSON')?['run_id']",
+          "routed_exceptions": "@body('Parse_JSON')?['summary']?['total_exceptions']"
+        }
+      }
+    }
+  }
+}

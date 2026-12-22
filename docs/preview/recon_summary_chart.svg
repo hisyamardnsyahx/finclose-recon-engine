@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-label="Month-End Financial Close Reconciliation Summary">
+  <rect x="0" y="0" width="1200" height="640" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="1200" height="66" fill="#0F2744"/>
+  <text x="28" y="30" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF">PT Nusantara Grid Solutions — Month-End Close Reconciliation</text>
+  <text x="28" y="51" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#CBD5E1">Period 2026-11 | 3-Way AP Matching + Multi-Currency Bank-to-GL Proof of Cash (PSAK 221 Closing FX)</text>
+  <rect x="858" y="17" width="314" height="32" rx="6" fill="#059669"/>
+  <text x="1015" y="38" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">PROOF OF CASH: TIED (DIFF IDR 0)</text>
+  <rect x="24" y="82" width="218" height="82" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="24" y="82" width="218" height="4" rx="2" fill="#0F766E"/>
+  <text x="38" y="106" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#64748B">AP AUTO-MATCH RATE</text>
+  <text x="38" y="135" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0F172A">67.1%</text>
+  <text x="38" y="154" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">47 of 70 invoices matched</text>
+  <rect x="257" y="82" width="218" height="82" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="257" y="82" width="218" height="4" rx="2" fill="#0F2744"/>
+  <text x="271" y="106" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#64748B">TOTAL INVOICED NET</text>
+  <text x="271" y="135" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0F172A">IDR 14.87B</text>
+  <text x="271" y="154" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">70 validated AP invoices</text>
+  <rect x="490" y="82" width="218" height="82" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="490" y="82" width="218" height="4" rx="2" fill="#B91C1C"/>
+  <text x="504" y="106" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#64748B">EXCEPTION EXPOSURE</text>
+  <text x="504" y="135" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0F172A">IDR 1.80B</text>
+  <text x="504" y="154" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">38 routed tickets</text>
+  <rect x="723" y="82" width="218" height="82" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="723" y="82" width="218" height="4" rx="2" fill="#1D4ED8"/>
+  <text x="737" y="106" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#64748B">CONSOLIDATED ADJ. CASH</text>
+  <text x="737" y="135" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0F172A">IDR 21.18B</text>
+  <text x="737" y="154" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">3 accounts (IDR/USD/EUR)</text>
+  <rect x="956" y="82" width="218" height="82" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="956" y="82" width="218" height="4" rx="2" fill="#4338CA"/>
+  <text x="970" y="106" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#64748B">DATA QUALITY PASS</text>
+  <text x="970" y="135" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0F172A">99.58%</text>
+  <text x="970" y="154" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">2 quarantined | 2 warnings</text>
+  <rect x="24" y="180" width="566" height="260" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="42" y="206" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">AP 3-Way Match Status Breakdown</text>
+  <text x="42" y="222" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">Deterministic primary-status classification across 70 validated vendor invoices</text>
+  <text x="42" y="252" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">MATCHED_EXACT</text>
+  <rect x="224" y="240" width="270" height="15" rx="3" fill="#F1F5F9"/>
+  <rect x="224" y="240" width="270" height="15" rx="3" fill="#059669"/>
+  <text x="504" y="252" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">41 (58.6%)</text>
+  <text x="42" y="276" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">MATCHED_WITHIN_TOLERANCE</text>
+  <rect x="224" y="264" width="270" height="15" rx="3" fill="#F1F5F9"/>
+  <rect x="224" y="264" width="40" height="15" rx="3" fill="#0D9488"/>
+  <text x="504" y="276" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">6 (8.6%)</text>
+  <text x="42" y="300" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">DUPLICATE_INVOICE</text>
+  <rect x="224" y="288" width="270" height="15" rx="3" fill="#F1F5F9"/>
+  <rect x="224" y="288" width="20" height="15" rx="3" fill="#DC2626"/>
+  <text x="504" y="300" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">3 (4.3%)</text>
+  <text x="42" y="324" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">MISSING_PO</text>
+  <rect x="224" y="312" width="270" height="15" rx="3" fill="#F1F5F9"/>
+  <rect x="224" y="312" width="20" height="15" rx="3" fill="#B91C1C"/>
+  <text x="504" y="324" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">3 (4.3%)</text>
+  <text x="42" y="348" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">MISSING_GR</text>
+  <rect x="224" y="336" width="270" height="15" rx="3" fill="#F1F5F9"/>
+  <rect x="224" y="336" width="20" height="15" rx="3" fill="#D97706"/>
+  <text x="504" y="348" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">3 (4.3%)</text>
+  <text x="42" y="372" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">QTY_VARIANCE</text>
+  <rect x="224" y="360" width="270" height="15" rx="3" fill="#F1F5F9"/>
+  <rect x="224" y="360" width="26" height="15" rx="3" fill="#EA580C"/>
+  <text x="504" y="372" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">4 (5.7%)</text>
+  <text x="42" y="396" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">PRICE_VARIANCE</text>
+  <rect x="224" y="384" width="270" height="15" rx="3" fill="#F1F5F9"/>
+  <rect x="224" y="384" width="33" height="15" rx="3" fill="#F59E0B"/>
+  <text x="504" y="396" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">5 (7.1%)</text>
+  <text x="42" y="420" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">TAX_DISCREPANCY</text>
+  <rect x="224" y="408" width="270" height="15" rx="3" fill="#F1F5F9"/>
+  <rect x="224" y="408" width="33" height="15" rx="3" fill="#7C3AED"/>
+  <text x="504" y="420" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">5 (7.1%)</text>
+  <rect x="610" y="180" width="566" height="260" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="628" y="206" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Exception Exposure by Category (IDR)</text>
+  <text x="628" y="222" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">Top routed close exceptions ranked by monetary risk exposure</text>
+  <text x="628" y="252" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">MISSING_GR</text>
+  <rect x="820" y="240" width="232" height="15" rx="3" fill="#F1F5F9"/>
+  <rect x="820" y="240" width="232" height="15" rx="3" fill="#D97706"/>
+  <text x="1062" y="252" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">IDR 493.6M (3)</text>
+  <text x="628" y="276" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">DUPLICATE_INVOICE</text>
+  <rect x="820" y="264" width="232" height="15" rx="3" fill="#F1F5F9"/>
+  <rect x="820" y="264" width="194" height="15" rx="3" fill="#DC2626"/>
+  <text x="1062" y="276" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">IDR 412.7M (3)</text>
+  <text x="628" y="300" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">QTY_VARIANCE</text>
+  <rect x="820" y="288" width="232" height="15" rx="3" fill="#F1F5F9"/>
+  <rect x="820" y="288" width="107" height="15" rx="3" fill="#D97706"/>
+  <text x="1062" y="300" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">IDR 228.6M (4)</text>
+  <text x="628" y="324" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">UNRECORDED_BANK_CREDIT</text>
+  <rect x="820" y="312" width="232" height="15" rx="3" fill="#F1F5F9"/>
+  <rect x="820" y="312" width="104" height="15" rx="3" fill="#D97706"/>
+  <text x="1062" y="324" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">IDR 221.1M (4)</text>
+  <text x="628" y="348" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">MISSING_PO</text>
+  <rect x="820" y="336" width="232" height="15" rx="3" fill="#F1F5F9"/>
+  <rect x="820" y="336" width="101" height="15" rx="3" fill="#DC2626"/>
+  <text x="1062" y="348" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">IDR 215.0M (3)</text>
+  <text x="628" y="372" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">SPLIT_PO_ALERT</text>
+  <rect x="820" y="360" width="232" height="15" rx="3" fill="#F1F5F9"/>
+  <rect x="820" y="360" width="55" height="15" rx="3" fill="#DC2626"/>
+  <text x="1062" y="372" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">IDR 116.0M (1)</text>
+  <text x="628" y="396" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">PRICE_VARIANCE</text>
+  <rect x="820" y="384" width="232" height="15" rx="3" fill="#F1F5F9"/>
+  <rect x="820" y="384" width="42" height="15" rx="3" fill="#D97706"/>
+  <text x="1062" y="396" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">IDR 88.8M (5)</text>
+  <text x="628" y="420" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">UNRECORDED_BANK_FEE</text>
+  <rect x="820" y="408" width="232" height="15" rx="3" fill="#F1F5F9"/>
+  <rect x="820" y="408" width="5" height="15" rx="3" fill="#D97706"/>
+  <text x="1062" y="420" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">IDR 10.6M (6)</text>
+  <rect x="24" y="456" width="1152" height="164" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="42" y="481" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Bank-to-GL Proof of Cash Tie-Out (Per Account &amp; Consolidated IDR)</text>
+  <rect x="42" y="492" width="1116" height="24" rx="4" fill="#1E3A5F"/>
+  <text x="54" y="508" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">Account Code</text>
+  <text x="200" y="508" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">Bank / Description</text>
+  <text x="465" y="508" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">Close FX</text>
+  <text x="660" y="508" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">Adjusted Bank (IDR)</text>
+  <text x="855" y="508" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">Adjusted GL (IDR)</text>
+  <text x="1025" y="508" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">Unexplained Diff</text>
+  <text x="1105" y="508" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">Status</text>
+  <rect x="42" y="516" width="1116" height="24" fill="#FFFFFF"/>
+  <text x="54" y="532" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">101100-IDR</text>
+  <text x="200" y="532" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#334155">Bank Mandiri Corporate Operating</text>
+  <text x="465" y="532" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#334155">1</text>
+  <text x="660" y="532" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#0F172A">IDR 12,207,680,000</text>
+  <text x="855" y="532" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#0F172A">IDR 12,207,680,000</text>
+  <text x="1025" y="532" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#166534">IDR 0</text>
+  <rect x="1075" y="520" width="60" height="16" rx="4" fill="#DCFCE7"/>
+  <text x="1105" y="531.5" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#166534">TIED</text>
+  <rect x="42" y="540" width="1116" height="24" fill="#F8FAFC"/>
+  <text x="54" y="556" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">101200-USD</text>
+  <text x="200" y="556" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#334155">HSBC Treasury USD Clearing</text>
+  <text x="465" y="556" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#334155">15,900</text>
+  <text x="660" y="556" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#0F172A">IDR 5,071,694,550</text>
+  <text x="855" y="556" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#0F172A">IDR 5,071,694,550</text>
+  <text x="1025" y="556" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#166534">IDR 0</text>
+  <rect x="1075" y="544" width="60" height="16" rx="4" fill="#DCFCE7"/>
+  <text x="1105" y="555.5" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#166534">TIED</text>
+  <rect x="42" y="564" width="1116" height="24" fill="#FFFFFF"/>
+  <text x="54" y="580" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">101300-EUR</text>
+  <text x="200" y="580" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#334155">Deutsche Bank Euro Clearing</text>
+  <text x="465" y="580" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#334155">17,200</text>
+  <text x="660" y="580" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#0F172A">IDR 3,896,574,000</text>
+  <text x="855" y="580" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#0F172A">IDR 3,896,574,000</text>
+  <text x="1025" y="580" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#166534">IDR 0</text>
+  <rect x="1075" y="568" width="60" height="16" rx="4" fill="#DCFCE7"/>
+  <text x="1105" y="579.5" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#166534">TIED</text>
+  <rect x="42" y="588" width="1116" height="24" fill="#EDF2F7"/>
+  <text x="54" y="604" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">CONSOLIDATED</text>
+  <text x="200" y="604" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#334155">All Treasury &amp; Operating Cash Accounts (PSAK 221)</text>
+  <text x="465" y="604" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#334155">—</text>
+  <text x="660" y="604" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">IDR 21,175,948,550</text>
+  <text x="855" y="604" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">IDR 21,175,948,550</text>
+  <text x="1025" y="604" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#166534">IDR 0</text>
+  <rect x="1075" y="592" width="60" height="16" rx="4" fill="#DCFCE7"/>
+  <text x="1105" y="603.5" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#166534">TIED</text>
+</svg>
